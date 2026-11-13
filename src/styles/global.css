@@ -1,0 +1,55 @@
+@import './tokens.css';
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* font-family 由 BaseLayout 的 define:vars 注入，这里不再声明 */
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+button, input, select, textarea { font-family: inherit; }
+
+a { color: var(--text); text-decoration: none; transition: color 0.2s ease; }
+a:hover { color: var(--text-secondary); }
+::selection { background: var(--accent); color: #fff; }
+
+.container {
+  max-width: calc(var(--content-width) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* Swup 模糊过渡 */
+html.is-changing .transition-blur {
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+html.is-animating .transition-blur {
+  opacity: 0;
+  filter: blur(8px);
+}
+
+/* 滚动入场 */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+  transition-delay: var(--d, 0s);
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html.is-changing .transition-blur { transition: none; }
+}

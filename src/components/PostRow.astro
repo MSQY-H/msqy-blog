@@ -1,0 +1,42 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  category?: string;
+  date: string;
+}
+const { href, title, category, date } = Astro.props;
+---
+
+<a class="post-row reveal" href={href}>
+  {category && <span class="row-category">{category}</span>}
+  <h3 class="row-title">{title}</h3>
+  <span class="row-date">{date}</span>
+</a>
+
+<style>
+  .post-row {
+    display: block;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .row-category {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+  }
+  .row-title {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    line-height: 1.35;
+    margin-bottom: 6px;
+    transition: color 0.2s ease;
+  }
+  .post-row:hover .row-title { color: var(--accent); }
+  .row-date { font-size: 13px; color: var(--text-secondary); }
+</style>

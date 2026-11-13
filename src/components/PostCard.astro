@@ -1,0 +1,83 @@
+---
+import { fromText } from 'text-to-gradient';
+
+interface Props {
+  href: string;
+  title: string;
+  category?: string;
+  date: string;
+  image?: string;
+}
+const { href, title, category, date, image } = Astro.props;
+
+// 无封面时，用标题生成确定性渐变
+const fallbackGradient = !image
+  ? fromText(title, { palette: 3, layers: 4 }).css
+  : null;
+---
+
+<a class="post-card reveal" href={href}>
+  <div class="card-media">
+    {image ? (
+      <img src={image} alt="" loading="lazy" />
+    ) : (
+      <div class="card-gradient" style={`background: ${fallbackGradient};`}></div>
+    )}
+  </div>
+  <div class="card-body">
+    {category && <span class="card-category">{category}</span>}
+    <h3 class="card-title">{title}</h3>
+    <span class="card-date">{date}</span>
+  </div>
+</a>
+
+<style>
+  .post-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+  .card-media {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s var(--ease-out);
+  }
+  .post-card:hover .card-media img { transform: scale(1.03); }
+  .card-gradient {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s var(--ease-out);
+  }
+  .post-card:hover .card-gradient { transform: scale(1.03); }
+  .card-body {
+    padding: 20px 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .card-category {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  .card-title {
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    line-height: 1.2;
+    transition: color 0.2s ease;
+  }
+  .post-card:hover .card-title { color: var(--accent); }
+  .card-date { font-size: 13px; color: var(--text-secondary); }
+</style>

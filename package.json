@@ -12,6 +12,15 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.4.7"
+    "@astrojs/svelte": "^9.1.2",
+    "@iconify-json/material-symbols": "^1.2.98",
+    "@iconify/svelte": "^5.2.4",
+    "@swup/astro": "^1.8.0",
+    "astro": "^7.4.7",
+    "astro-expressive-code": "^0.44.3",
+    "astro-icon": "^1.2.0",
+    "svelte": "^5.57.3",
+    "text-to-gradient": "^0.1.1",
+    "typescript": "^6.0.3"
   }
 }

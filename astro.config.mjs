@@ -1,5 +1,39 @@
-// @ts-check
 import { defineConfig } from 'astro/config';
+import svelte from '@astrojs/svelte';
+import swup from '@swup/astro';
+import icon from 'astro-icon';
+import expressiveCode from 'astro-expressive-code';
 
-// https://astro.build/config
-export default defineConfig({});
+export default defineConfig({
+  site: 'https://example.com',
+  integrations: [
+    svelte(),
+    expressiveCode({
+      themes: ['github-light', 'github-dark-dimmed'],
+      themeCssSelector: (theme) => `[data-theme="${theme.type}"]`,
+      defaultProps: {
+        showLineNumbers: true,
+        wrap: true,
+      },
+      styleOverrides: {
+        borderRadius: '12px',
+        codeFontSize: '13.5px',
+        codeLineHeight: '1.6',
+      },
+    }),
+    swup({
+      theme: false,
+      animationClass: 'transition-',
+      containers: ['#swup-container'],
+      cache: true,
+      preload: true,
+      updateHead: true,
+      globalInstance: true,
+    }),
+    icon({
+      include: {
+        'material-symbols': ['*'],
+      },
+    }),
+  ],
+});

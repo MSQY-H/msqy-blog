@@ -1,0 +1,277 @@
+---
+import { Icon } from 'astro-icon/components';
+import { config } from '../config';
+import ThemeToggle from './ThemeToggle.svelte';
+
+const path = Astro.url.pathname;
+const isHome = path === '/';
+---
+
+<div class:list={['nav-shell', { fixed: isHome }]}>
+  <nav class="nav" aria-label="主菜单">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">{config.site.title}</a>
+
+      <ul class="nav-links" id="navMenu">
+        {config.nav.items.map((item, i) => (
+          <li style={`--i: ${i}`}>
+            <a
+              href={item.href}
+              class={path === item.href || (item.href !== '/' && path.startsWith(item.href)) ? 'active' : ''}
+              target={item.external ? '_blank' : undefined}
+              rel={item.external ? 'noopener' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="nav-actions">
+        <button class="nav-icon-btn" type="button" aria-label="搜索">
+          <Icon name="material-symbols:search" size={20} />
+        </button>
+        <ThemeToggle client:load />
+        <button
+          class="nav-icon-btn nav-toggle"
+          id="navToggle"
+          type="button"
+          aria-label="打开菜单"
+          aria-expanded="false"
+          aria-controls="navMenu"
+        >
+          <span class="icon-stack">
+            <span class="icon-layer icon-menu"><Icon name="material-symbols:menu" size={22} /></span>
+            <span class="icon-layer icon-close"><Icon name="material-symbols:close" size={22} /></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<div class="nav-backdrop" id="navBackdrop"></div>
+
+<script>
+  const toggle = document.getElementById('navToggle') as HTMLButtonElement | null;
+  const menu = document.getElementById('navMenu');
+  const backdrop = document.getElementById('navBackdrop');
+
+  function closeMenu() {
+    if (!menu || !toggle) return;
+    menu.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', '打开菜单');
+    document.body.style.overflow = '';
+    if (backdrop) backdrop.classList.remove('visible');
+  }
+
+  if (toggle && menu) {
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.setAttribute('aria-label', isOpen ? '关闭菜单' : '打开菜单');
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+      if (backdrop) backdrop.classList.toggle('visible', isOpen);
+    });
+
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
+    if (backdrop) backdrop.addEventListener('click', closeMenu);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+    window.addEventListener('resize', () => { if (window.innerWidth > 820) closeMenu(); });
+  }
+
+  // Swup 切换后同步「是否固定」：只有首页固定，其他页面不固定
+  function syncNavFixed() {
+    const shell = document.querySelector('.nav-shell');
+    if (!shell) return;
+    const home = window.location.pathname === '/';
+    shell.classList.toggle('fixed', home);
+  }
+
+  syncNavFixed();
+  document.addEventListener('swup:page:view', syncNavFixed);
+</script>
+
+<style>
+  .nav-shell {
+    position: relative;
+    height: 0;
+    z-index: 1000;
+  }
+  .nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--nav-bg);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+  .nav-shell.fixed .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+  .nav-inner {
+    height: 48px;
+    padding: 0 var(--nav-pad);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .nav-logo {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    flex: none;
+    line-height: 1;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+  .nav-logo:hover { color: var(--text); opacity: 0.6; }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+    margin-left: auto;
+    padding: 0;
+  }
+  .nav-links a {
+    font-size: 12px;
+    color: var(--text-secondary);
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .nav-links a:hover,
+  .nav-links a.active { color: var(--text); }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+  }
+
+  .nav-icon-btn {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--text);
+    cursor: pointer;
+    flex: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity 0.2s ease;
+  }
+  .nav-icon-btn:hover { opacity: 0.6; }
+  .nav-icon-btn :global(svg) { display: block; }
+
+  .nav-toggle { display: none; }
+
+  .icon-stack {
+    position: relative;
+    width: 22px;
+    height: 22px;
+    display: block;
+  }
+  .icon-layer {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.25s ease, transform 0.3s var(--ease-out);
+  }
+  .icon-menu { opacity: 1; transform: rotate(0deg); }
+  .icon-close { opacity: 0; transform: rotate(-90deg); }
+  .nav-toggle[aria-expanded="true"] .icon-menu { opacity: 0; transform: rotate(90deg); }
+  .nav-toggle[aria-expanded="true"] .icon-close { opacity: 1; transform: rotate(0deg); }
+
+  .nav-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.12);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.36s ease;
+    z-index: 999;
+  }
+  .nav-backdrop.visible { opacity: 1; pointer-events: auto; }
+
+  @media (max-width: 820px) {
+    .nav-toggle { display: flex; }
+
+    .nav-links {
+      position: absolute;
+      top: 48px;
+      left: 0;
+      right: 0;
+      margin-left: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 0 var(--nav-pad);
+      background: var(--nav-bg);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0);
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        max-height 0.46s cubic-bezier(0.16, 1, 0.3, 1),
+        padding 0.46s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+    .nav-links.open {
+      max-height: 320px;
+      opacity: 1;
+      pointer-events: auto;
+      padding: 4px var(--nav-pad) 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+    }
+    .nav-links li {
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 0.36s ease, transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-links.open li {
+      opacity: 1;
+      transform: none;
+      transition-delay: calc(var(--i, 0) * 0.06s + 0.12s);
+    }
+    .nav-links a {
+      display: flex;
+      align-items: center;
+      padding: 13px 0 11px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.005em;
+      line-height: 1.2;
+      color: var(--text-secondary);
+    }
+    .nav-links a:hover { color: var(--text); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-links, .nav-links li, .nav-backdrop { transition: none; }
+    .icon-layer { transition: none; }
+    .nav-links li { opacity: 1; transform: none; }
+  }
+</style>

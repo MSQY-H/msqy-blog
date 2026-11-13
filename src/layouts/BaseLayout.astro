@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import LocalNav from '../components/LocalNav.astro';
+import Footer from '../components/Footer.astro';
+import { config } from '../config';
+
+interface Props {
+  title: string;
+  localnavTitle?: string;
+  toc?: { id: string; text: string; level: number }[];
+  showLocalNav?: boolean;
+}
+
+const {
+  title,
+  localnavTitle = title,
+  toc = [],
+  showLocalNav = true,
+} = Astro.props;
+
+const fullTitle = title === config.site.title ? title : `${title} - ${config.site.title}`;
+---
+
+<!doctype html>
+<html lang={config.site.lang}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content={config.site.description} />
+  <meta name="theme-color" content={config.theme.accentColor} />
+  <title>{fullTitle}</title>
+  {config.theme.fontCdn && (
+    <>
+      <link rel="stylesheet" href={config.theme.fontCdn.regular} />
+      <link rel="stylesheet" href={config.theme.fontCdn.bold} />
+    </>
+  )}
+  <script is:inline>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved || (dark ? 'dark' : 'light');
+    })();
+  </script>
+</head>
+<body style={`font-family: ${config.theme.fontFamily};`}>
+  <Nav />
+  <main id="swup-container">
+    {showLocalNav && <LocalNav title={localnavTitle} toc={toc} />}
+    <div class="transition-blur">
+      <slot />
+    </div>
+  </main>
+  <Footer />
+  <script>
+    import '../scripts/client';
+  </script>
+</body>
+</html>
