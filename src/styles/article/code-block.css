@@ -1,0 +1,41 @@
+.prose pre.astro-code {
+  margin-top: var(--block-space);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-content);
+  background: var(--card-muted) !important;
+  font-family: 'SF Mono', 'Cascadia Code', 'Fira Code', ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.prose pre.astro-code code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  font-weight: 400;
+  background: transparent !important;
+}
+
+html[data-theme="light"] .prose pre.astro-code span {
+  color: var(--shiki-light) !important;
+  background-color: transparent !important;
+}
+
+html[data-theme="dark"] .prose pre.astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: transparent !important;
+}
+
+.prose pre.astro-code .line.highlighted {
+  background-color: var(--accent-soft) !important;
+}
+
+.prose pre.astro-code .line.diff.add {
+  background-color: rgba(63, 185, 80, 0.14) !important;
+}
+
+.prose pre.astro-code .line.diff.remove {
+  background-color: rgba(248, 81, 73, 0.14) !important;
+}

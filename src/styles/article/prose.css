@@ -1,0 +1,316 @@
+/* 文章正文排版，作用域 .prose，依赖 tokens.css */
+
+.prose {
+  --block-space: 1.25em;
+  max-width: var(--prose-width);
+  margin: 0 auto;
+  padding: var(--space-8) var(--gutter) 0;
+  font-size: var(--text-md);
+  line-height: 1.47;
+  letter-spacing: -0.022em;
+  color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 边距重置，只用 margin-top */
+.prose p,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6,
+.prose ul,
+.prose ol,
+.prose li,
+.prose blockquote,
+.prose hr,
+.prose table,
+.prose pre,
+.prose figure,
+.prose img,
+.prose .code-block,
+.prose .markdown-alert,
+.prose .footnotes {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose hr,
+.prose img,
+.prose pre,
+.prose .markdown-alert {
+  margin-top: var(--block-space);
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+/* H2：主题色方块 + 白色图标 */
+.prose h2 {
+  position: relative;
+  font-size: var(--text-3xl);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-top: var(--block-space);
+  padding-left: 1.5em;
+  scroll-margin-top: 72px;
+}
+.prose h2:first-child {
+  margin-top: 0;
+}
+.prose h2::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc((1lh - 1.15em) / 2);
+  width: 1.15em;
+  height: 1.15em;
+  border-radius: 0.22em;
+  background-color: var(--accent);
+  background-image: var(--h2-icon, none);
+  background-size: 78%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* H3：左侧强调色竖线 */
+.prose h3 {
+  position: relative;
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  margin-top: var(--block-space);
+  padding-left: 0.75em;
+  scroll-margin-top: 72px;
+}
+.prose h3:first-child {
+  margin-top: 0;
+}
+.prose h3::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc((1lh - 1.15em) / 2);
+  width: 4px;
+  height: 1.15em;
+  background: var(--accent);
+}
+
+/* H4：同 H3，字号更小 */
+.prose h4 {
+  position: relative;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  margin-top: var(--block-space);
+  padding-left: 0.75em;
+  scroll-margin-top: 72px;
+}
+.prose h4:first-child {
+  margin-top: 0;
+}
+.prose h4::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc((1lh - 1.15em) / 2);
+  width: 4px;
+  height: 1.15em;
+  background: var(--accent);
+}
+
+/* 链接：默认无下划线，hover 强调色下划线从左划入 */
+.prose a {
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  transition: background-size var(--link-duration) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.prose a:hover,
+.prose a:active {
+  background-size: 100% 1px;
+}
+
+/* 列表 */
+.prose ul,
+.prose ol {
+  padding-left: 1em;
+  font-size: 0.9em;
+}
+.prose li {
+  margin-top: 0.2em;
+}
+.prose li:first-child {
+  margin-top: 0;
+}
+.prose li::marker {
+  color: var(--accent);
+}
+
+/* 引用块 */
+.prose blockquote {
+  position: relative;
+  padding: 0.5em 0.8em 0.5em 1em;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: 0.95em;
+  color: var(--text-secondary);
+  font-style: normal;
+}
+.prose blockquote::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--border);
+}
+.prose blockquote p {
+  margin-top: 0;
+}
+.prose blockquote p + p {
+  margin-top: var(--block-space);
+}
+
+/* 加粗：底部浅强调色高亮 */
+.prose strong {
+  background: linear-gradient(
+    var(--accent-soft),
+    var(--accent-soft)
+  ) no-repeat center bottom / 100% 35%;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-content);
+}
+
+.prose hr {
+  border: none;
+  border-top: 1px solid var(--border);
+}
+
+/* 行内代码 */
+.prose :not(pre) > code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  background: var(--inline-code-bg);
+  padding: 0.1em 0.4em;
+  border-radius: var(--radius-sm);
+  position: relative;
+  top: -0.05em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* 脚注 */
+.prose .footnotes {
+  margin-top: 3em;
+  padding-top: 1.5em;
+  border-top: 1px solid var(--border);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.prose .footnotes > h2 {
+  display: none;
+}
+.prose .footnotes ol {
+  margin-top: 0;
+  padding-left: 1em;
+}
+.prose .footnotes li {
+  margin-top: 0.75em;
+}
+.prose .footnotes li:first-child {
+  margin-top: 0;
+}
+.prose .footnotes li::marker {
+  color: var(--text-secondary);
+}
+.prose .footnote-backref {
+  text-decoration: none;
+  color: var(--accent);
+  margin-left: 0.25em;
+}
+.prose sup a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.75em;
+  margin-left: 0.1em;
+}
+
+/* GitHub Alert */
+.prose .markdown-alert {
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--alert-bg);
+  color: var(--text);
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+.prose .markdown-alert > p {
+  margin-top: 0;
+}
+.prose .markdown-alert > p + p {
+  margin-top: 0.6em;
+}
+.prose .markdown-alert .markdown-alert-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--alert-color);
+  line-height: 1.4;
+  margin-bottom: var(--space-2);
+}
+.prose .markdown-alert .markdown-alert-title svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  fill: var(--alert-color);
+}
+
+.prose .markdown-alert[data-alert="note"] {
+  --alert-color: var(--alert-note-color);
+  --alert-bg: var(--alert-note-bg);
+}
+.prose .markdown-alert[data-alert="tip"] {
+  --alert-color: var(--alert-tip-color);
+  --alert-bg: var(--alert-tip-bg);
+}
+.prose .markdown-alert[data-alert="important"] {
+  --alert-color: var(--alert-important-color);
+  --alert-bg: var(--alert-important-bg);
+}
+.prose .markdown-alert[data-alert="warning"] {
+  --alert-color: var(--alert-warning-color);
+  --alert-bg: var(--alert-warning-bg);
+}
+.prose .markdown-alert[data-alert="caution"] {
+  --alert-color: var(--alert-caution-color);
+  --alert-bg: var(--alert-caution-bg);
+}
+
+@media (max-width: 820px) {
+  .prose {
+    padding-top: var(--space-6);
+  }
+}

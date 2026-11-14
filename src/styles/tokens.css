@@ -1,45 +1,107 @@
 :root {
+  /* 颜色 */
   --bg: #f5f5f7;
+  --bg-article: #ffffff;
   --surface: #ffffff;
   --text: #1d1d1f;
   --text-secondary: #6e6e73;
   --accent: #0A59F7;
   --accent-hover: #0850d9;
+  --accent-soft: rgba(10, 89, 247, 0.12);
   --border: rgba(0, 0, 0, 0.08);
   --nav-bg: rgba(251, 251, 253, 0.8);
   --localnav-bg: rgba(255, 255, 255, 0.8);
   --card-bg: #ffffff;
   --card-muted: #f5f5f7;
   --inline-code-bg: rgba(0, 0, 0, 0.06);
+  --link-underline: rgba(10, 89, 247, 0.4);
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.008), 0 3px 12px rgba(0, 0, 0, 0.015);
 
+  /* GitHub Alert */
+  --alert-note-color: #0969da;
+  --alert-note-bg: rgba(9, 105, 218, 0.08);
+  --alert-tip-color: #1a7f37;
+  --alert-tip-bg: rgba(26, 127, 55, 0.08);
+  --alert-important-color: #8250df;
+  --alert-important-bg: rgba(130, 80, 223, 0.08);
+  --alert-warning-color: #9a6700;
+  --alert-warning-bg: rgba(154, 103, 0, 0.08);
+  --alert-caution-color: #cf222e;
+  --alert-caution-bg: rgba(207, 34, 46, 0.08);
+
+  /* 字号 */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 15px;
+  --text-md: 17px;
+  --text-lg: 19px;
+  --text-xl: 21px;
+  --text-2xl: 22px;
+  --text-3xl: 28px;
+  --text-4xl: 32px;
+  --text-5xl: 48px;
+
+  /* 圆角 */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-content: 12px;
   --radius-lg: 20px;
   --radius-pill: 980px;
+
+  /* 间距 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* 布局 */
   --gutter: 22px;
   --content-width: 1024px;
+  --prose-width: 680px;
   --nav-pad: 16px;
 
+  /* 动效 */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --duration: 0.4s;
-
-  --accent-soft: rgba(10, 89, 247, 0.12);
+  --link-duration: 0.6s;
 }
 
 [data-theme="dark"] {
   --bg: #000000;
+  --bg-article: #000000;
   --surface: #1d1d1f;
   --text: #f5f5f7;
   --text-secondary: #86868b;
   --accent: #317AF7;
   --accent-hover: #4d8ef8;
+  --accent-soft: rgba(49, 122, 247, 0.18);
   --border: rgba(255, 255, 255, 0.1);
   --nav-bg: rgba(22, 22, 23, 0.8);
   --localnav-bg: rgba(22, 22, 23, 0.8);
   --card-bg: #1d1d1f;
   --card-muted: #1d1d1f;
   --inline-code-bg: rgba(255, 255, 255, 0.1);
+  --link-underline: rgba(49, 122, 247, 0.4);
   --shadow-card: none;
-  --accent-soft: rgba(49, 122, 247, 0.18);
+
+  --alert-note-color: #4493f8;
+  --alert-note-bg: rgba(56, 139, 253, 0.12);
+  --alert-tip-color: #3fb950;
+  --alert-tip-bg: rgba(63, 185, 80, 0.12);
+  --alert-important-color: #ab7df8;
+  --alert-important-bg: rgba(171, 125, 248, 0.12);
+  --alert-warning-color: #d29922;
+  --alert-warning-bg: rgba(210, 153, 34, 0.12);
+  --alert-caution-color: #f85149;
+  --alert-caution-bg: rgba(248, 81, 73, 0.12);
 }
 
 @media (min-width: 821px) {

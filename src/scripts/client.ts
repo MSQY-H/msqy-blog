@@ -58,5 +58,4 @@ function init() {
 
 init();
 
-// Swup 切换页面后重新初始化
 document.addEventListener('swup:page:view', init);

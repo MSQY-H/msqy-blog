@@ -1,0 +1,16 @@
+---
+import icons from '@iconify-json/material-symbols/icons.json';
+import '../../styles/article/prose.css';
+import '../../styles/article/code-block.css';
+
+const h2IconBody = (icons.icons['tag']?.body ?? '').replace(/currentColor/g, '#ffffff');
+const h2IconUri = h2IconBody
+  ? `url("data:image/svg+xml,${encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#ffffff">${h2IconBody}</svg>`
+    )}")`
+  : 'none';
+---
+
+<div class="prose" style={`--h2-icon: ${h2IconUri};`}>
+  <slot />
+</div>
