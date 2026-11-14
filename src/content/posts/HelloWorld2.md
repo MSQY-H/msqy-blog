@@ -8,5 +8,5 @@ category: 随笔
 draft: false
 lang: zh-CN
 pinned: false
-ai_level: 1
+ai_level: human
 ---

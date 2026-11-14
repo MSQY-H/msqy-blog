@@ -14,7 +14,7 @@ const posts = defineCollection({
     draft: z.boolean().default(false),
     lang: z.string().default('zh-CN'),
     pinned: z.boolean().default(false),
-    ai_level: z.number().optional(),
+    ai_level: z.string().optional(),
   }),
 });
 

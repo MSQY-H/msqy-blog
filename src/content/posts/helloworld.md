@@ -8,7 +8,7 @@ category: 随笔
 draft: false
 lang: zh-CN
 pinned: false
-ai_level: 1
+ai_level: AI-generate
 ---
 
 这是第一篇文章，用来验证文章详情页的排版、目录和代码块。

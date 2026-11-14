@@ -3,9 +3,16 @@ import svelte from '@astrojs/svelte';
 import swup from '@swup/astro';
 import icon from 'astro-icon';
 import expressiveCode from 'astro-expressive-code';
+import { satteri } from '@astrojs/markdown-satteri';
+import { satteriGithubAlerts } from '@mirrordown/sat-github-alerts';
 
 export default defineConfig({
   site: 'https://example.com',
+  markdown: {
+    processor: satteri({
+      mdastPlugins: [satteriGithubAlerts()],
+    }),
+  },
   integrations: [
     svelte(),
     expressiveCode({
