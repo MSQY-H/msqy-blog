@@ -39,17 +39,6 @@ html.is-animating .transition-blur {
   filter: blur(8px);
 }
 
-/* 滚动入场 */
-.reveal {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
-  transition-delay: var(--d, 0s);
-}
-.reveal.visible { opacity: 1; transform: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-  html.is-changing .transition-blur { transition: none; }
+#swup-container {
+  display: flow-root;
 }

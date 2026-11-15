@@ -1,7 +1,7 @@
 ---
-title: Shiki 代码块与排版测试
-published: 2026-11-14 12:00:00
-description: 覆盖文件名、语言标签、行高亮、Diff、复制按钮、GitHub Alert、脚注等所有元素，用来验证文章页的完整渲染。
+title: Shiki 代码块测试
+published: 2026-11-15 10:00:00
+description: 覆盖元数据高亮、注解高亮、注解 Diff、文件名、长行滚动、自动换行等所有代码块特性。
 tags:
   - test
   - shiki
@@ -9,71 +9,55 @@ category: 测试
 draft: false
 lang: zh-CN
 pinned: false
-ai_level: AI-help
+ai_level: AI-generate
 ---
 
-第一段用来建立正文节奏。段落里包含 **加粗文字**、*斜体*、`行内代码` 和[一个链接](https://astro.build)。
-
-## 代码块：无文件名
-
-只有语言标签，标题栏应显示 `TS`：
+## 1. 基础代码块
 
 ```ts
-export function groupBy<T, K extends string>(
-  items: T[],
-  keyOf: (item: T) => K,
-): Record<K, T[]> {
-  return items.reduce((acc, item) => {
-    const key = keyOf(item);
-    (acc[key] ??= []).push(item);
-    return acc;
-  }, {} as Record<K, T[]>);
-}
-```
-
-## 代码块：带文件名
-
-标题栏应显示 `src/utils/greet.ts`：
-
-```ts title="src/utils/greet.ts"
 export function greet(name: string): string {
-  if (!name) {
-    throw new Error('name is required');
-  }
   return `Hello, ${name}!`;
 }
 ```
 
-## 代码块：行高亮（元数据语法）
+## 2. 带文件名
 
-`{2-4}` 标记的三行应有浅强调色背景：
+用 `title="..."` 元数据，代码块顶部会显示文件名。
 
-```js title="example.js" {2-4}
-function sum(a, b) {
-  const result = a + b;
-  return result;
+```ts title="src/utils/greet.ts"
+export function greet(name: string): string {
+  return `Hello, ${name}!`;
 }
 ```
 
-## 代码块：行高亮（注解语法）
+## 3. 元数据行高亮
 
-用 `// [!code highlight]` 标记的行应高亮：
+`{2,4-5}` 标记的行应该有浅强调色背景。
 
-```ts title="highlight.ts"
-function process(data: string[]) {
-  // [!code highlight]
-  const filtered = data.filter(Boolean);
-  // [!code highlight]
-  const mapped = filtered.map((s) => s.toUpperCase());
-  return mapped;
-}
+```ts {2,4-5}
+const a = 1;
+const b = 2;
+const c = 3;
+const d = 4;
+const e = 5;
 ```
 
-## 代码块：Diff 语法
+## 4. 注解行高亮
 
-`// [!code ++]` 行为绿色背景，`// [!code --]` 行为红色背景：
+`// [!code highlight]` 标记的行应该高亮，注解本身从输出中移除。
 
-```ts title="diff.ts" ins={2,4} del={3}
+```ts
+const a = 1;
+const b = 2; // [!code highlight]
+const c = 3;
+const d = 4; // [!code highlight]
+```
+
+## 5. 注解 Diff
+
+`// [!code --]` 行红色背景 + `-` 符号，`// [!code ++]` 行绿色背景 + `+` 符号。
+
+```ts
 function validate(input: string) {
   // [!code --]
   if (input.length > 0) {
@@ -85,77 +69,72 @@ function validate(input: string) {
 }
 ```
 
-## 元数据 Diff
+## 6. 组合使用
 
-```ts ins={2,4} del={3}
-const a = 1;
-const b = 2;
-const c = 3;
-const d = 4;
+同一代码块里混用元数据高亮和注解 Diff。
+
+```ts {1}
+const config = {
+  // [!code --]
+  host: 'localhost',
+  // [!code ++]
+  host: 'example.com',
+  port: 8080,
+};
 ```
 
-第 2、4 行绿色，第 3 行红色。
+## 7. 长行横向滚动
 
-## 代码块：终端命令
+超长行不折行，出现横向滚动条。
 
-```bash title="终端"
-pnpm add @shikijs/transformers shiki-copy-button
+```js
+const veryLongLine = 'https://example.com/api/v1/users?page=1&limit=100&sort=created_at&order=desc&filter=active&include=profile,settings,preferences';
+```
+
+## 8. 自动换行
+
+点击代码块右上角「换行」，长行折行显示，按钮变强调色。
+
+```js
+const veryLongLine = 'https://example.com/api/v1/users?page=1&limit=100&sort=created_at&order=desc&filter=active&include=profile,settings,preferences';
+```
+
+## 9. 多种语言
+
+```js
+const sum = (a, b) => a + b;
+```
+
+```python
+def greet(name):
+    return f"Hello, {name}!"
+```
+
+```go
+func greet(name string) string {
+    return "Hello, " + name + "!"
+}
+```
+
+```rust
+fn greet(name: &str) -> String {
+    format!("Hello, {}!", name)
+}
+```
+
+```bash
+pnpm add @shikijs/transformers
 pnpm dev
 ```
 
-## 代码块：无标题无语言
+## 10. 无语言标识
 
-```text
-这是一段纯文本，没有语言标识，标题栏应显示 TEXT。
+没有语言标识的代码块，顶栏显示 `text`。
+
+```
+这是一段纯文本，没有语言标识。
 ```
 
-## 引用与 Alert
+## 11. 复制按钮
 
-普通引用块：
-
-> 好的排版不是装饰，而是让读者忘记排版本身的存在。
-
-> [!NOTE]
-> 这是一条提示，背景应为浅蓝色。
-
-> [!TIP]
-> 这是一条技巧，背景应为浅绿色。
-
-> [!IMPORTANT]
-> 这是一条重要信息，背景应为浅紫色。
-
-> [!WARNING]
-> 这是一条警告，背景应为浅黄色。
-
-> [!CAUTION]
-> 这是一条危险提示，背景应为浅红色。
-
-## 列表
-
-- 第一项，检查项目符号是否为强调色
-- 第二项，包含一个[列表内链接](https://example.com)
-- 第三项
-
-1. 有序列表第一项
-2. 有序列表第二项
-3. 有序列表第三项
-
-## 图片与分割线
-
-![示例图片](/images/test/sample.jpg)
-
----
-
-分割线上方和下方各有一段文字。
-
-## 脚注
-
-这是一句带脚注的话[^1]。另一句带脚注的话[^2]。
-
-[^1]: 第一条脚注的内容。
-
-[^2]: 第二条脚注的内容。返回链接应为强调色。
-
-## 收尾
-
-最后一段检查文章底部与卡片之间的间距。文章下方应出现两张独立卡片：第一张显示「AI 辅助生成」，第二张显示版权声明和 CC 协议链接。
+点击右上角「复制」，文字变「已复制」并变绿，2 秒后恢复。

@@ -1,61 +1,50 @@
-let scrollHandler: (() => void) | null = null;
+let codeActionsBound = false;
 
-function initReveal() {
-  const els = document.querySelectorAll('.reveal:not(.visible)');
-  if (!('IntersectionObserver' in window)) {
-    els.forEach((el) => el.classList.add('visible'));
-    return;
-  }
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          io.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
-  );
-  els.forEach((el) => io.observe(el));
-}
+function initCodeActions() {
+  if (codeActionsBound) return;
+  codeActionsBound = true;
 
-function initLocalNav() {
-  const nav = document.querySelector<HTMLElement>('[data-localnav]');
-  if (!nav) return;
+  document.addEventListener('click', async (e) => {
+    const target = e.target as HTMLElement;
 
-  const toggle = nav.querySelector<HTMLButtonElement>('[data-localnav-toggle]');
-
-  if (scrollHandler) {
-    window.removeEventListener('scroll', scrollHandler);
-    scrollHandler = null;
-  }
-
-  const onScroll = () => {
-    if (window.scrollY > 80) nav.classList.add('visible');
-    else {
-      nav.classList.remove('visible');
-      nav.classList.remove('expanded');
-      toggle?.setAttribute('aria-expanded', 'false');
+    const copyBtn = target.closest<HTMLButtonElement>('.code-block-copy');
+    if (copyBtn) {
+      const wrapper = copyBtn.closest('.code-block');
+      const code = wrapper?.querySelector('pre code')?.textContent ?? '';
+      if (!code) return;
+      try {
+        await navigator.clipboard.writeText(code);
+        copyBtn.textContent = '已复制';
+        copyBtn.classList.add('success');
+        window.setTimeout(() => {
+          copyBtn.textContent = '复制';
+          copyBtn.classList.remove('success');
+        }, 2000);
+      } catch {
+        // 复制失败时不改变按钮状态
+      }
+      return;
     }
-  };
-  scrollHandler = onScroll;
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
 
-  if (toggle) {
-    toggle.addEventListener('click', () => {
-      const expanded = nav.classList.toggle('expanded');
-      toggle.setAttribute('aria-expanded', String(expanded));
-    });
-  }
+    const wrapBtn = target.closest<HTMLButtonElement>('.code-block-wrap');
+    if (wrapBtn) {
+      const wrapper = wrapBtn.closest<HTMLElement>('.code-block');
+      if (!wrapper) return;
+      const wrapped = wrapper.getAttribute('data-wrapped') === 'true';
+      wrapper.setAttribute('data-wrapped', String(!wrapped));
+      wrapBtn.classList.toggle('active', !wrapped);
+    }
+  });
 }
 
 function init() {
-  initReveal();
-  initLocalNav();
+  initCodeActions();
 }
 
-init();
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
 
 document.addEventListener('swup:page:view', init);

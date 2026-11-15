@@ -4,11 +4,11 @@ import { config } from '../config';
 import ThemeToggle from './ThemeToggle.svelte';
 
 const path = Astro.url.pathname;
-const isHome = path === '/';
 ---
 
-<div class:list={['nav-shell', { fixed: isHome }]}>
+<div class="nav-shell">
   <nav class="nav" aria-label="主菜单">
+    <div class="nav-bg"></div>
     <div class="nav-inner">
       <a href="/" class="nav-logo">{config.site.title}</a>
 
@@ -81,41 +81,30 @@ const isHome = path === '/';
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
     window.addEventListener('resize', () => { if (window.innerWidth > 820) closeMenu(); });
   }
-
-  // Swup 切换后同步「是否固定」：只有首页固定，其他页面不固定
-  function syncNavFixed() {
-    const shell = document.querySelector('.nav-shell');
-    if (!shell) return;
-    const home = window.location.pathname === '/';
-    shell.classList.toggle('fixed', home);
-  }
-
-  syncNavFixed();
-  document.addEventListener('swup:page:view', syncNavFixed);
 </script>
 
 <style>
   .nav-shell {
     position: relative;
     height: 0;
-    z-index: 1000;
+    z-index: 1200;
   }
   .nav {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    background: var(--nav-bg);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-    backdrop-filter: saturate(180%) blur(20px);
-  }
-  .nav-shell.fixed .nav {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-bg {
+    position: absolute;
+    inset: 0;
+    background: var(--nav-bg);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
   }
   .nav-inner {
+    position: relative;
     height: 48px;
     padding: 0 var(--nav-pad);
     display: flex;
@@ -123,6 +112,7 @@ const isHome = path === '/';
     justify-content: space-between;
     gap: 16px;
   }
+
   .nav-logo {
     font-size: 15px;
     font-weight: 600;
@@ -208,7 +198,7 @@ const isHome = path === '/';
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.36s ease;
-    z-index: 999;
+    z-index: 1199;
   }
   .nav-backdrop.visible { opacity: 1; pointer-events: auto; }
 

@@ -22,8 +22,6 @@ const hrefOf = (p: any) => `/posts/${p.id}/`;
 
 <BaseLayout
   title={config.site.title}
-  localnavTitle={config.site.title}
-  showLocalNav={false}
 >
   {config.home.hero.enabled && (
     <header class="hero">
@@ -42,7 +40,7 @@ const hrefOf = (p: any) => `/posts/${p.id}/`;
 
   <section class="section">
     <div class="container">
-      <h2 class="section-title reveal">{config.home.featuredTitle}</h2>
+      <h2 class="section-title">{config.home.featuredTitle}</h2>
       <div class="card-grid">
         {featured.map((p) => (
           <PostCard
@@ -60,7 +58,7 @@ const hrefOf = (p: any) => `/posts/${p.id}/`;
   {more.length > 0 && (
     <section class="section section-surface">
       <div class="container">
-        <h2 class="section-title reveal">{config.home.moreTitle}</h2>
+        <h2 class="section-title">{config.home.moreTitle}</h2>
         <div class="list">
           {more.map((p) => (
             <PostRow

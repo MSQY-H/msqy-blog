@@ -13,11 +13,7 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content, headings } = await render(post);
-
-const toc = headings
-  .filter((h) => h.depth === 2 || h.depth === 3)
-  .map((h) => ({ id: h.slug, text: h.text, level: h.depth }));
+const { Content } = await render(post);
 
 const fmt = (d: Date) =>
   `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日`;
@@ -46,12 +42,7 @@ if (post.data.ai_level) {
 }
 ---
 
-<BaseLayout
-  title={post.data.title}
-  localnavTitle={post.data.title}
-  toc={toc}
-  showLocalNav={true}
->
+<BaseLayout title={post.data.title}>
   <article class="article">
     <header class="article-header">
       <div class="header-inner">
@@ -84,10 +75,10 @@ if (post.data.ai_level) {
 
 <style>
   .article {
-  background: var(--bg-article);
-  -webkit-tap-highlight-color: transparent;
-  padding-bottom: var(--space-24);
-}
+    background: var(--bg-article);
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: var(--space-24);
+  }
 
   .article-header {
     padding: var(--space-24) 0 0;
@@ -131,18 +122,17 @@ if (post.data.ai_level) {
     margin: 0;
   }
 
-  /* 封面：和正文同宽，和文章内图片视觉一致 */
   .cover {
     max-width: var(--prose-width);
     margin: var(--space-8) auto 0;
     padding: 0 var(--gutter);
   }
   .cover img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: var(--radius-content);
-}
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--radius-content);
+  }
 
   .content-divider {
     max-width: var(--prose-width);
@@ -156,23 +146,23 @@ if (post.data.ai_level) {
   }
 
   @media (max-width: 820px) {
-  .article {
-    padding-bottom: var(--space-20);
+    .article {
+      padding-bottom: var(--space-20);
+    }
+    .article-header {
+      padding: var(--space-20) 0 0;
+    }
+    .title {
+      font-size: var(--text-4xl);
+    }
+    .description {
+      font-size: var(--text-lg);
+    }
+    .cover {
+      margin-top: var(--space-6);
+    }
+    .content-divider {
+      margin-top: var(--space-6);
+    }
   }
-  .article-header {
-    padding: var(--space-20) 0 0;
-  }
-  .title {
-    font-size: var(--text-4xl);
-  }
-  .description {
-    font-size: var(--text-lg);
-  }
-  .cover {
-    margin-top: var(--space-6);
-  }
-  .content-divider {
-    margin-top: var(--space-6);
-  }
-}
 </style>

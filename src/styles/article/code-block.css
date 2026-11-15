@@ -1,8 +1,68 @@
-.prose pre.astro-code {
+.prose .code-block {
+  position: relative;
   margin-top: var(--block-space);
-  padding: var(--space-4) var(--space-5);
   border-radius: var(--radius-content);
-  background: var(--card-muted) !important;
+  background: var(--card-muted);
+  overflow: hidden;
+}
+
+.prose .code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.prose .code-block-lang {
+  font-family: 'SF Mono', 'Cascadia Code', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  line-height: 1;
+  user-select: none;
+}
+
+.prose .code-block-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.prose .code-block-btn {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.prose .code-block-btn:hover {
+  color: var(--text);
+}
+
+.prose .code-block-wrap.active {
+  color: var(--accent);
+}
+
+.prose .code-block-copy.success {
+  color: #34c759;
+}
+
+.prose .code-block pre.astro-code {
+  margin: 0;
+  padding: 20px;
+  border-radius: 0;
+  background: transparent !important;
   font-family: 'SF Mono', 'Cascadia Code', 'Fira Code', ui-monospace, monospace;
   font-size: 13px;
   line-height: 1.6;
@@ -10,7 +70,7 @@
   scrollbar-width: thin;
 }
 
-.prose pre.astro-code code {
+.prose .code-block pre.astro-code code {
   display: block;
   width: max-content;
   min-width: 100%;
@@ -18,24 +78,51 @@
   background: transparent !important;
 }
 
-html[data-theme="light"] .prose pre.astro-code span {
+.prose .code-block[data-wrapped="true"] pre.astro-code {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: hidden;
+}
+
+.prose .code-block[data-wrapped="true"] pre.astro-code code {
+  width: auto;
+  min-width: 0;
+}
+
+html[data-theme="light"] .prose .code-block pre.astro-code span {
   color: var(--shiki-light) !important;
   background-color: transparent !important;
 }
 
-html[data-theme="dark"] .prose pre.astro-code span {
+html[data-theme="dark"] .prose .code-block pre.astro-code span {
   color: var(--shiki-dark) !important;
   background-color: transparent !important;
 }
 
-.prose pre.astro-code .line.highlighted {
+.prose .code-block pre.astro-code .line.highlighted {
   background-color: var(--accent-soft) !important;
 }
 
-.prose pre.astro-code .line.diff.add {
+.prose .code-block pre.astro-code .line.diff.add {
   background-color: rgba(63, 185, 80, 0.14) !important;
 }
 
-.prose pre.astro-code .line.diff.remove {
+.prose .code-block pre.astro-code .line.diff.remove {
   background-color: rgba(248, 81, 73, 0.14) !important;
+}
+
+.prose .code-block pre.astro-code .line.diff.add::before {
+  content: '+';
+  position: absolute;
+  left: 0.5em;
+  color: #3fb950;
+  font-weight: 600;
+}
+
+.prose .code-block pre.astro-code .line.diff.remove::before {
+  content: '-';
+  position: absolute;
+  left: 0.5em;
+  color: #f85149;
+  font-weight: 600;
 }

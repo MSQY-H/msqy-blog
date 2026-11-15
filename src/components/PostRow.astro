@@ -8,7 +8,7 @@ interface Props {
 const { href, title, category, date } = Astro.props;
 ---
 
-<a class="post-row reveal" href={href}>
+<a class="post-row" href={href}>
   {category && <span class="row-category">{category}</span>}
   <h3 class="row-title">{title}</h3>
   <span class="row-date">{date}</span>
