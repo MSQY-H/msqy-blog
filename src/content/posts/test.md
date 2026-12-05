@@ -6,7 +6,7 @@ tags:
   - test
   - typography
 category: 测试
-image: /images/test/sample.jpg
+image: /images/test/sample.png
 draft: false
 lang: zh-CN
 pinned: false

@@ -34,14 +34,15 @@ export default defineConfig({
   integrations: [
     svelte(),
     swup({
-      theme: false,
-      animationClass: 'transition-',
-      containers: ['#swup-container'],
-      cache: true,
-      preload: true,
-      updateHead: true,
-      globalInstance: true,
-    }),
+  theme: false,
+  animationClass: 'transition-',
+  containers: ['#swup-container'],
+  cache: true,
+  preload: true,
+  updateHead: true,
+  globalInstance: true,
+  doScrollingRightAway: true,
+}),
     icon({
       include: {
         'material-symbols': ['*'],

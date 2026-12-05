@@ -6,36 +6,61 @@ interface Props {
 }
 
 const { aiLabel } = Astro.props;
+
+const cards = [];
+if (aiLabel) {
+  cards.push({
+    type: 'ai',
+    icon: 'material-symbols:auto-awesome-outline-rounded',
+    title: aiLabel,
+  });
+}
+cards.push({
+  type: 'copyright',
+  icon: 'material-symbols:copyright-outline-rounded',
+  title: '版权声明',
+});
 ---
 
-<div class="post-meta-cards">
-  <div class="post-meta-cards-inner">
-    {aiLabel && (
-      <div class="post-meta-card">
-        <div class="meta-icon">
-          <Icon name="material-symbols:auto-awesome" size={24} />
+<div class="post-meta-cards" data-post-meta-cards>
+  <div class="post-meta-viewport">
+    <div class="post-meta-cards-track" data-cards-track>
+      {cards.map((card) => (
+        <div class="post-meta-card">
+          <div class="meta-icon">
+            <Icon name={card.icon} />
+          </div>
+          <h3 class="meta-title">{card.title}</h3>
+          {card.type === 'copyright' && (
+            <p class="meta-text">
+              本文采用{' '}
+              <a
+                href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans"
+                target="_blank"
+                rel="noopener"
+              >署名-非商业性使用-相同方式共享 4.0 国际 许可协议</a>，转载请注明出处。
+            </p>
+          )}
         </div>
-        <div class="meta-body">
-          <p class="meta-title">{aiLabel}</p>
-        </div>
-      </div>
-    )}
+      ))}
+    </div>
+    <div class="post-meta-fade post-meta-fade-left is-hidden" data-cards-fade-left aria-hidden="true"></div>
+    <div class="post-meta-fade post-meta-fade-right" data-cards-fade-right aria-hidden="true"></div>
+  </div>
 
-    <div class="post-meta-card">
-      <div class="meta-icon">
-        <Icon name="material-symbols:copyright" size={24} />
-      </div>
-      <div class="meta-body">
-        <p class="meta-title">版权声明</p>
-        <p class="meta-text">
-          本文采用{' '}
-          <a
-            href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans"
-            target="_blank"
-            rel="noopener"
-          >署名-非商业性使用-相同方式共享 4.0 国际 许可协议</a>，转载请注明出处。
-        </p>
-      </div>
+  <div class="post-meta-controls">
+    <div class="post-meta-dots">
+      {cards.map((_, i) => (
+        <span class:list={['post-meta-dot', { active: i === 0 }]} data-dot={i}></span>
+      ))}
+    </div>
+    <div class="post-meta-buttons">
+      <button class="post-meta-btn" type="button" data-cards-prev aria-label="上一张">
+        <Icon name="material-symbols:chevron-left-rounded" />
+      </button>
+      <button class="post-meta-btn" type="button" data-cards-next aria-label="下一张">
+        <Icon name="material-symbols:chevron-right-rounded" />
+      </button>
     </div>
   </div>
 </div>
@@ -47,58 +72,101 @@ const { aiLabel } = Astro.props;
     padding: 0 var(--gutter);
   }
 
-  .post-meta-cards-inner {
+  .post-meta-cards::before {
+    content: '';
+    display: block;
+    border-top: 1px solid var(--border);
+    margin-bottom: var(--space-6);
+  }
+
+  .post-meta-viewport {
+    position: relative;
+  }
+
+  .post-meta-cards-track {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: var(--space-4) 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .post-meta-cards-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .post-meta-fade {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 72px;
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+  }
+
+  .post-meta-fade-left {
+    left: 0;
+    background: linear-gradient(to right, var(--bg-article), transparent);
+  }
+
+  .post-meta-fade-right {
+    right: 0;
+    background: linear-gradient(to right, transparent, var(--bg-article));
+  }
+
+  .post-meta-fade.is-hidden {
+    opacity: 0;
   }
 
   .post-meta-card {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  padding: var(--space-5);
-  border-radius: var(--radius-content);
-  background: var(--card-muted);
-  -webkit-tap-highlight-color: transparent;
-}
+    flex: 0 0 372px;
+    width: 372px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    padding: 36px;
+    border-radius: var(--radius-lg);
+    background: var(--card-muted);
+    -webkit-tap-highlight-color: transparent;
+  }
 
   .meta-icon {
-    flex-shrink: 0;
-    width: 24px;
-    height: 21px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-secondary);
+    width: 48px;
+    height: 48px;
+    color: var(--text);
+    margin-bottom: var(--space-3);
+    flex: none;
   }
+
   .meta-icon :global(svg) {
-    width: 24px;
-    height: 24px;
+    width: 48px;
+    height: 48px;
     display: block;
   }
 
-  .meta-body {
-    flex: 1;
-    min-width: 0;
-  }
-
   .meta-title {
-    font-size: var(--text-base);
+    font-size: 21px;
     font-weight: 600;
+    letter-spacing: -0.022em;
+    line-height: 1.2;
     color: var(--text);
-    line-height: 1.4;
-    margin: 0;
+    margin: 0 0 var(--space-3);
+    word-break: break-word;
   }
 
-  .meta-title + .meta-text {
-    margin-top: var(--space-2);
+  .meta-title:last-child {
+    margin-bottom: 0;
   }
 
   .meta-text {
-    font-size: var(--text-sm);
-    line-height: 1.6;
+    font-size: 14px;
     color: var(--text-secondary);
+    line-height: 1.5;
     margin: 0;
   }
 
@@ -112,14 +180,111 @@ const { aiLabel } = Astro.props;
     background-repeat: no-repeat;
     transition: background-size var(--link-duration) var(--ease-out);
   }
+
   .post-meta-card a:hover,
   .post-meta-card a:active {
     background-size: 100% 1px;
   }
 
-  @media (max-width: 820px) {
+  .post-meta-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: var(--space-6);
+  }
+
+  .post-meta-dots {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 18px;
+    background: rgba(0, 0, 0, 0.06);
+  }
+
+  .post-meta-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--border);
+    transition:
+      width 0.35s var(--ease-out),
+      background 0.25s ease;
+  }
+
+  .post-meta-dot.active {
+    width: 20px;
+    background: var(--text);
+  }
+
+  .post-meta-buttons {
+    display: flex;
+    gap: 8px;
+  }
+
+  .post-meta-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0, 0, 0, 0.06);
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background 0.2s ease, opacity 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .post-meta-btn:hover:not(:disabled) {
+    background: rgba(0, 0, 0, 0.1);
+  }
+
+  .post-meta-btn:disabled {
+    opacity: 0.32;
+    cursor: default;
+  }
+
+  .post-meta-btn :global(svg) {
+    width: 24px;
+    height: 24px;
+    display: block;
+  }
+
+  :global([data-theme="dark"]) .post-meta-dots,
+  :global([data-theme="dark"]) .post-meta-btn {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  :global([data-theme="dark"]) .post-meta-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  @media (max-width: 1068px) {
     .post-meta-card {
-      padding: var(--space-4);
+      flex: 0 0 344px;
+      width: 344px;
+      padding: 24px 22px;
+    }
+
+    .meta-icon {
+      width: 40px;
+      height: 40px;
+    }
+
+    .meta-icon :global(svg) {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  @media (max-width: 734px) {
+    .post-meta-card {
+      flex: 0 0 260px;
+      width: 260px;
     }
   }
 </style>
