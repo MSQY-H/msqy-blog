@@ -14,6 +14,7 @@
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.9",
     "@astrojs/svelte": "^9.1.2",
+    "@iconify-json/lucide": "^1.2.165",
     "@iconify-json/material-symbols": "^1.2.98",
     "@iconify/svelte": "^5.2.4",
     "@mirrordown/sat-github-alerts": "^0.2.0",
@@ -26,5 +27,11 @@
     "svelte": "^5.57.3",
     "text-to-gradient": "^0.1.1",
     "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "chalk": "^6.0.1",
+    "ink": "^8.0.0",
+    "react": "^19.3.1"
   }
 }

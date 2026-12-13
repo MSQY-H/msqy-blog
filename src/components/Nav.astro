@@ -29,7 +29,7 @@ const path = Astro.url.pathname;
 
       <div class="nav-actions">
         <button class="nav-icon-btn" type="button" aria-label="搜索">
-          <Icon name="material-symbols:search" size={20} />
+          <Icon name="lucide:search" size={20} />
         </button>
         <ThemeToggle client:load />
         <button
@@ -41,8 +41,8 @@ const path = Astro.url.pathname;
           aria-controls="navMenu"
         >
           <span class="icon-stack">
-            <span class="icon-layer icon-menu"><Icon name="material-symbols:menu" size={22} /></span>
-            <span class="icon-layer icon-close"><Icon name="material-symbols:close" size={22} /></span>
+            <span class="icon-layer icon-menu"><Icon name="lucide:menu" size={22} /></span>
+            <span class="icon-layer icon-close"><Icon name="lucide:x" size={22} /></span>
           </span>
         </button>
       </div>
@@ -94,7 +94,7 @@ const path = Astro.url.pathname;
     top: 0;
     left: 0;
     right: 0;
-    border-bottom: 1px solid var(--border);
+    /*border-bottom: 1px solid var(--border);*/
   }
   .nav-bg {
     position: absolute;

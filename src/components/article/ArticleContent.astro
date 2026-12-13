@@ -1,12 +1,12 @@
 ---
-import icons from '@iconify-json/material-symbols/icons.json';
+import icons from '@iconify-json/lucide/icons.json';
 import '../../styles/article/prose.css';
 import '../../styles/article/code-block.css';
 
-const h2IconBody = (icons.icons['tag']?.body ?? '').replace(/currentColor/g, '#ffffff');
+const h2IconBody = (icons.icons['hash']?.body ?? '').replace(/currentColor/g, '#ffffff');
 const h2IconUri = h2IconBody
   ? `url("data:image/svg+xml,${encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#ffffff">${h2IconBody}</svg>`
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${h2IconBody}</svg>`
     )}")`
   : 'none';
 ---

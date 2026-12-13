@@ -18,10 +18,10 @@
 <button class="nav-icon-btn" type="button" onclick={toggle} aria-label="切换主题">
   <span class="icon-stack">
     <span class="icon-layer" class:visible={theme === 'dark'}>
-      <Icon icon="material-symbols:light-mode" width={20} />
+      <Icon icon="lucide:sun" width={20} />
     </span>
     <span class="icon-layer" class:visible={theme !== 'dark'}>
-      <Icon icon="material-symbols:dark-mode" width={20} />
+      <Icon icon="lucide:moon" width={20} />
     </span>
   </span>
 </button>

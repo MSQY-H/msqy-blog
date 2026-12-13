@@ -45,7 +45,7 @@ export default defineConfig({
 }),
     icon({
       include: {
-        'material-symbols': ['*'],
+        'lucide': ['*'],
       },
     }),
   ],
